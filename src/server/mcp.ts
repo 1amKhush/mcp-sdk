@@ -89,6 +89,26 @@ function toolInputElementCount(value: unknown, max: number): number {
     return count;
 }
 
+// Resolves the configured element ceiling: no limit when unset or Infinity, else a number of at least 1.
+function resolveMaxToolInputElements(value: number | undefined): number | undefined {
+    if (value === undefined || value === Infinity) return undefined;
+    if (typeof value !== 'number' || Number.isNaN(value) || value < 1) {
+        throw new RangeError(`maxToolInputElements must be a number of at least 1, or Infinity, got ${String(value)}`);
+    }
+    return value;
+}
+
+/**
+ * Options for `McpServer`: everything `ServerOptions` accepts, plus `maxToolInputElements`.
+ */
+export type McpServerOptions = ServerOptions & {
+    /**
+     * Largest combined number of array elements and object members a single `tools/call` `arguments` payload may contain.
+     * A number of at least 1; unset or `Infinity` means no limit.
+     */
+    maxToolInputElements?: number;
+};
+
 /**
  * High-level MCP server that provides a simpler API for working with resources, tools, and prompts.
  * For advanced usage (like sending notifications or setting custom request handlers), use the underlying
@@ -107,15 +127,10 @@ export class McpServer {
     private _registeredTools: { [name: string]: RegisteredTool } = {};
     private _registeredPrompts: { [name: string]: RegisteredPrompt } = {};
     private _experimental?: { tasks: ExperimentalMcpServerTasks };
-    private readonly _maxToolInputElements: number;
-    private _activeToolValidations = 0;
+    private readonly _maxToolInputElements: number | undefined;
 
-    constructor(serverInfo: Implementation, options?: ServerOptions) {
-        const max = options?.maxToolInputElements ?? 1000;
-        if (typeof max !== 'number' || Number.isNaN(max) || max < 1) {
-            throw new RangeError('maxToolInputElements must be at least 1, or Infinity');
-        }
-        this._maxToolInputElements = max;
+    constructor(serverInfo: Implementation, options?: McpServerOptions) {
+        this._maxToolInputElements = resolveMaxToolInputElements(options?.maxToolInputElements);
         this.server = new Server(serverInfo, options);
     }
 
@@ -296,7 +311,7 @@ export class McpServer {
             : undefined
     >(tool: Tool, args: Args, toolName: string): Promise<Args> {
         if (
-            this._maxToolInputElements !== Infinity &&
+            this._maxToolInputElements !== undefined &&
             toolInputElementCount(args, this._maxToolInputElements) > this._maxToolInputElements
         ) {
             throw new McpError(
@@ -312,25 +327,14 @@ export class McpServer {
         // If that fails, use the schema directly (for union/intersection/etc)
         const inputObj = normalizeObjectSchema(tool.inputSchema);
         const schemaToParse = inputObj ?? (tool.inputSchema as AnySchema);
-        if (this._activeToolValidations >= 5) {
-            throw new McpError(ErrorCode.InvalidParams, 'Too many concurrent tool input validations');
+        const parseResult = await safeParseAsync(schemaToParse, args);
+        if (!parseResult.success) {
+            const error = 'error' in parseResult ? parseResult.error : 'Unknown error';
+            const errorMessage = getParseErrorMessage(error);
+            throw new McpError(ErrorCode.InvalidParams, `Input validation error: Invalid arguments for tool ${toolName}: ${errorMessage}`);
         }
-        this._activeToolValidations++;
-        try {
-            const parseResult = await safeParseAsync(schemaToParse, args);
-            if (!parseResult.success) {
-                const error = 'error' in parseResult ? parseResult.error : 'Unknown error';
-                const errorMessage = getParseErrorMessage(error);
-                throw new McpError(
-                    ErrorCode.InvalidParams,
-                    `Input validation error: Invalid arguments for tool ${toolName}: ${errorMessage}`
-                );
-            }
 
-            return parseResult.data as unknown as Args;
-        } finally {
-            this._activeToolValidations--;
-        }
+        return parseResult.data as unknown as Args;
     }
 
     /**
