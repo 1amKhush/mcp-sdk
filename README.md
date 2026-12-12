@@ -2,12 +2,12 @@
 
 A lightweight MCP TypeScript SDK for ContextVM: protocol core, client/server APIs, custom transports, validation, and stdio.
 
-This v2 fork tracks [upstream v2.4.0](https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.4.0), commit `951fe5603a7ec0b2dcb6a0b95d92cd86f93ad9e5`. The v1 package remains on the `v1.x` maintenance branch.
+This v2 fork tracks [upstream v2.5.0](https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.5.0), commit `afbf9de8303246c7af7a60fa5baa5c85fe6e20db`. The v1 package remains on the `v1.x` maintenance branch.
 
 ## Install
 
 ```sh
-npm install @contextvm/mcp-sdk@2.4.0 zod@^4.2.0
+npm install @contextvm/mcp-sdk@2.5.0 zod@^4.2.0
 ```
 
 Requires Node 20+ for process transports. Core/custom-transport imports also bundle for browsers. Stdio imports are Node-only.

@@ -1,6 +1,6 @@
 # Migrate from v1 to v2
 
-The package name stays `@contextvm/mcp-sdk`. Supported subpaths, including `.js` aliases, remain. The APIs behind those paths follow upstream v2.4.0; this is a major upgrade, not a v1 compatibility shim.
+The package name stays `@contextvm/mcp-sdk`. Supported subpaths, including `.js` aliases, remain. The APIs behind those paths follow upstream v2.5.0; this is a major upgrade, not a v1 compatibility shim.
 
 | v1 usage                                                    | v2 change                                                                            |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ |
@@ -20,9 +20,16 @@ List methods aggregate pages unless given an explicit cursor. Missing advertised
 
 `ResourceTemplate` on the server entry is the helper class; the wire type is named `ResourceTemplateType`. Legacy type aliases and changed method signatures are not recreated.
 
-The [pinned upstream migration guide](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.4.0/docs/migration/upgrade-to-v2.md) explains all v2 behavior changes. Its HTTP/OAuth sections describe surfaces excluded from this fork; its codemod is written for upstream package names.
+The [pinned upstream migration guide](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.5.0/docs/migration/upgrade-to-v2.md) explains all v2 behavior changes. Its HTTP/OAuth sections describe surfaces excluded from this fork; its codemod is written for upstream package names.
 
 No CVM SDK dependency is changed by this repository. A later CVM migration must update source call sites as well as its manifest.
+
+## Changes since the v2.4.0 candidate
+
+- A tool result with `structuredContent` and no `content` now carries a text block with the serialized JSON instead of `content: []`. Results that set `content`, even an empty array, are unchanged. Tools with a typed `outputSchema` may omit `content`.
+- The bundled Ajv now uses fast-uri 3.1.9. A `$id` or `$ref` with a percent-encoded character before its first colon (`%61:b`) no longer compiles, and a `$ref` of only dot segments (`.`, `../`) no longer resolves to the root schema.
+- New options: `extensions` and `Protocol.use` middleware (experimental), `logger` for SDK diagnostics, and `openTelemetry` (off by default). With `openTelemetry: true` and a registered OpenTelemetry SDK, outgoing `params._meta` carries trace context; strict custom-method params schemas then need an optional `_meta`.
+- `Mcp-Param-*` header checks are stricter, but only HTTP entries use them; this package has none.
 
 ## Changes since the earlier v2.3.1 candidate
 
