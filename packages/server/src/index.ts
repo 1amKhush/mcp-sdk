@@ -14,9 +14,15 @@ export type {
     RegisteredResourceTemplate,
     RegisteredTool,
     ResourceMetadata,
-    ToolCallback
+    ToolCallback,
+    ToolErrorResult,
+    ToolResultFor,
+    ToolResultWithStructuredContent,
+    ToolStructuredContent
 } from './server/mcp';
 export { McpServer, ResourceTemplate } from './server/mcp';
+// Server extensions (experimental): `McpServerOptions.extensions`.
+export type { ServerExtension, ServerExtensionContext } from './server/extension';
 export type { ServerOptions } from './server/server';
 export { Server } from './server/server';
 export type { ServerEvent, ServerEventBus, ServerNotifier } from './server/serverEventBus';

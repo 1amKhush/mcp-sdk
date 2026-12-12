@@ -1,5 +1,6 @@
 export type { ClientOptions, ConnectOptions, McpSubscription } from './client/client';
 export { Client, getSupportedElicitationModes } from './client/client';
+export type { ClientExtension, ClientExtensionContext } from './client/extension';
 export type { PriorDiscovery } from './client/probeClassifier';
 export type { CacheEntry, CacheKey, CacheMode, CacheScope, ResponseCacheStore } from './client/responseCache';
 export { InMemoryResponseCacheStore, MAX_CACHE_TTL_MS } from './client/responseCache';
