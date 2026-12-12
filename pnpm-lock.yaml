@@ -48,11 +48,14 @@ catalogs:
   runtimeClientOnly:
     cross-spawn:
       specifier: ^7.0.5
-      version: 7.0.6
+      version: 7.1.2
   runtimeShared:
     '@cfworker/json-schema':
       specifier: ^4.1.1
       version: 4.1.1
+    '@opentelemetry/api':
+      specifier: ~1.9.0
+      version: 1.9.1
     ajv:
       specifier: ^8.17.1
       version: 8.18.0
@@ -99,7 +102,7 @@ importers:
         version: 3.0.1(ajv@8.18.0)
       cross-spawn:
         specifier: catalog:runtimeClientOnly
-        version: 7.0.6
+        version: 7.1.2
       esbuild:
         specifier: ^0.25.0
         version: 0.25.12
@@ -204,9 +207,12 @@ importers:
       '@modelcontextprotocol/core':
         specifier: workspace:*
         version: link:../core
+      '@opentelemetry/api':
+        specifier: catalog:runtimeShared
+        version: 1.9.1
       cross-spawn:
         specifier: catalog:runtimeClientOnly
-        version: 7.0.6
+        version: 7.1.2
       zod:
         specifier: catalog:runtimeShared
         version: 4.3.6
@@ -242,6 +248,9 @@ importers:
       '@modelcontextprotocol/core':
         specifier: workspace:*
         version: link:../core
+      '@opentelemetry/api':
+        specifier: catalog:runtimeShared
+        version: 1.9.1
       json-schema-typed:
         specifier: catalog:runtimeShared
         version: 8.0.2
@@ -263,7 +272,7 @@ importers:
     dependencies:
       cross-spawn:
         specifier: catalog:runtimeClientOnly
-        version: 7.0.6
+        version: 7.1.2
       zod:
         specifier: catalog:runtimeShared
         version: 4.3.6
@@ -273,6 +282,9 @@ importers:
       '@modelcontextprotocol/core':
         specifier: workspace:*
         version: link:../core
+      '@opentelemetry/api':
+        specifier: catalog:runtimeShared
+        version: 1.9.1
       zod:
         specifier: catalog:runtimeShared
         version: 4.3.6
@@ -1582,8 +1594,8 @@ packages:
   core-js-compat@3.49.0:
     resolution: {integrity: sha512-VQXt1jr9cBz03b331DFDCCP90b3fanciLkgiOoy8SBHy06gNf+vQ1A3WFLqG7I8TipYIKeYK9wxd0tUrvHcOZA==}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   data-view-buffer@1.0.2:
@@ -1887,8 +1899,8 @@ packages:
   fast-levenshtein@2.0.6:
     resolution: {integrity: sha512-DCXu6Ifhqcks7TZKY3Hxp3y6qphY5SJZmrWMDrKcERSOXWQdMhU9Ig/PYrzyw/ul9jOIyh0N4M0tbC5hodg8dw==}
 
-  fast-uri@3.1.8:
-    resolution: {integrity: sha512-GZMtZUTNRpOVIECoXwLNZS5xUGE+mVNbTB8h/7Rwh2TFWcBQiPzTgyZi05BF9UMZKkLJv8XBRJTlU7zg8+ZfMg==}
+  fast-uri@3.1.9:
+    resolution: {integrity: sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==}
 
   fastq@1.20.1:
     resolution: {integrity: sha512-GGToxJ/w1x32s/D2EKND7kTil4n8OVk/9mycTc4VDza13lOvpUZTGX3mFSCtV9ksdGBVzvsyAVLM6mHFThxXxw==}
@@ -3408,8 +3420,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.1
 
-  '@opentelemetry/api@1.9.1':
-    optional: true
+  '@opentelemetry/api@1.9.1': {}
 
   '@oxc-project/types@0.103.0': {}
 
@@ -3865,7 +3876,7 @@ snapshots:
   ajv@8.18.0:
     dependencies:
       fast-deep-equal: 3.1.3
-      fast-uri: 3.1.8
+      fast-uri: 3.1.9
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
@@ -4039,7 +4050,7 @@ snapshots:
     dependencies:
       browserslist: 4.28.1
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -4421,7 +4432,7 @@ snapshots:
       '@types/estree': 1.0.8
       ajv: 6.14.0
       chalk: 4.1.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0
@@ -4486,7 +4497,7 @@ snapshots:
 
   fast-levenshtein@2.0.6: {}
 
-  fast-uri@3.1.8: {}
+  fast-uri@3.1.9: {}
 
   fastq@1.20.1:
     dependencies:
@@ -5239,7 +5250,7 @@ snapshots:
 
   spawndamnit@3.0.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       signal-exit: 4.1.0
 
   sprintf-js@1.0.3: {}
